@@ -11,24 +11,30 @@ const TestimonialsSection = () => {
   ];
 
   return (
-    <section id="testimonials" className="py-16 sm:py-24 bg-gray-50">
+    <section id="testimonials" className="py-20 bg-slate-950/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">{t('testimonials_title')}</h2>
-          <div className="section-rule mx-auto mb-6"></div>
-          <p className="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">{t('testimonials_subtitle')}</p>
+        <div className="text-center mb-12">
+          <p className="inline-flex rounded-full bg-secondary/10 px-4 py-2 text-sm font-semibold text-secondary mb-4">
+            {t('testimonials_label')}
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight mb-4">
+            {t('testimonials_title')}
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted">
+            {t('testimonials_subtitle')}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid gap-6 lg:grid-cols-2">
           {testimonials.map((testimonial, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-3xl shadow-xl transition hover:shadow-2xl border-l-4 border-red-700">
-              <div className="flex items-center gap-1 mb-4">
+            <div key={idx} className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-soft transition hover:shadow-md">
+              <div className="mb-4 flex items-center gap-1 text-amber-400">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <span key={i} className="text-amber-400 text-lg">★</span>
+                  <span key={i} className="text-xl">★</span>
                 ))}
               </div>
-              <p className="text-gray-700 mb-6 leading-relaxed italic">“{t(testimonial.textKey)}”</p>
-              <p className="font-bold text-gray-900 text-lg">— {t(testimonial.nameKey)}</p>
+              <p className="text-text mb-6 leading-relaxed italic">“{t(testimonial.textKey)}”</p>
+              <p className="font-semibold text-text">— {t(testimonial.nameKey)}</p>
             </div>
           ))}
         </div>

@@ -4,45 +4,52 @@ const ContactSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-white">
+    <section id="contact" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">{t('contact_title')}</h2>
-          <div className="w-16 h-1 bg-red-700 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">{t('contact_subtitle')}</p>
+        <div className="text-center mb-14">
+          <p className="inline-flex rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary mb-4">
+            {t('contact_label')}
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight mb-4">
+            {t('contact_title')}
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted">
+            {t('contact_subtitle')}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
-          <div className="bg-gray-50 p-8 rounded-lg shadow hover:shadow-lg transition text-center border-t-4 border-red-700">
-            <div className="text-5xl mb-4">📞</div>
-            <h3 className="text-lg font-bold text-gray-900 mb-3">{t('contact_phone')}</h3>
-            <p className="text-gray-600 text-sm font-medium">+91-80-41234567</p>
-            <p className="text-gray-600 text-sm font-medium">+91-98765-43210</p>
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-soft backdrop-blur-xl">
+            <h3 className="text-xl font-semibold text-text mb-6">{t('contact_form_title')}</h3>
+            <form className="space-y-5" onSubmit={(event) => event.preventDefault()}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <input type="text" placeholder={t('contact_form_name')} className="w-full rounded-2xl border border-line bg-slate-50 px-4 py-4 text-text outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
+                <input type="email" placeholder={t('contact_form_email')} className="w-full rounded-2xl border border-line bg-slate-50 px-4 py-4 text-text outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
+              </div>
+              <input type="tel" placeholder={t('contact_form_phone')} className="w-full rounded-2xl border border-line bg-slate-50 px-4 py-4 text-text outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
+              <textarea rows="5" placeholder={t('contact_form_message')} className="w-full rounded-2xl border border-line bg-slate-50 px-4 py-4 text-text outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
+              <button type="submit" className="w-full rounded-2xl bg-gradient-to-br from-primary to-secondary px-6 py-4 text-base font-semibold text-white shadow-lg shadow-primary/20 hover:-translate-y-0.5 transition">
+                {t('contact_cta')}
+              </button>
+            </form>
           </div>
 
-          <div className="bg-gray-50 p-8 rounded-lg shadow hover:shadow-lg transition text-center border-t-4 border-red-700">
-            <div className="text-5xl mb-4">✉️</div>
-            <h3 className="text-lg font-bold text-gray-900 mb-3">{t('contact_email')}</h3>
-            <p className="text-gray-600 text-sm font-medium">info@snrc.co.in</p>
-            <p className="text-gray-600 text-sm font-medium">hello@snrc.co.in</p>
+          <div className="space-y-6">
+            <div className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-soft backdrop-blur-xl">
+              <p className="text-sm uppercase tracking-[0.3em] text-muted font-semibold mb-3">{t('contact_phone')}</p>
+              <p className="text-2xl font-semibold text-text mb-2">+91 89043 90300</p>
+              <p className="text-muted">{t('contact_hours_value')}</p>
+            </div>
+            <div className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-soft backdrop-blur-xl">
+              <p className="text-sm uppercase tracking-[0.3em] text-muted font-semibold mb-3">{t('contact_email')}</p>
+              <p className="text-2xl font-semibold text-text mb-2">info@snrc.co.in</p>
+              <p className="text-muted">{t('contact_address_value')}</p>
+            </div>
+            <div className="rounded-[2rem] border border-line bg-white/80 p-8 shadow-soft backdrop-blur-xl">
+              <p className="text-sm uppercase tracking-[0.3em] text-muted font-semibold mb-3">{t('contact_address')}</p>
+              <p className="text-2xl font-semibold text-text mb-2">{t('contact_address_value')}</p>
+            </div>
           </div>
-
-          <div className="bg-gray-50 p-8 rounded-lg shadow hover:shadow-lg transition text-center border-t-4 border-red-700">
-            <div className="text-5xl mb-4">📍</div>
-            <h3 className="text-lg font-bold text-gray-900 mb-3">{t('contact_address')}</h3>
-            <p className="text-gray-600 text-sm font-medium">{t('contact_address_value')}</p>
-          </div>
-        </div>
-
-        <div className="bg-gray-50 p-8 rounded-lg shadow max-w-2xl mx-auto mb-12 border-t-4 border-red-700">
-          <h3 className="text-lg font-bold text-gray-900 mb-4 text-center">{t('contact_hours')}</h3>
-          <p className="text-gray-700 text-center text-lg font-medium">{t('contact_hours_value')}</p>
-        </div>
-
-        <div className="text-center">
-          <button className="bg-red-700 text-white px-12 py-4 rounded font-bold hover:bg-red-800 transition min-h-[44px] text-lg">
-            {t('contact_cta')}
-          </button>
         </div>
       </div>
     </section>
